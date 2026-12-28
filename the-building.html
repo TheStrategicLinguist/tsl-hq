@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Strategic Linguist's Headquarters</title>
+  <meta name="claude:search" content="A multi-floor headquarters plan of a twelve-week linguistics curriculum. Each floor is a stage of the course and each office is one week. Readers pick a floor from the cutaway, open an office and see its filing drawer. Styled in the Strategic Linguist website palette, with a Playfair Display headline and Inter text.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+/* Website palette and type, taken from the live site (matches curriculum-office/index.html) */
+:root {
+  --beige: #e9e3d6;
+  --beige-dark: #d8d0c0;
+  --off-white: #f7f4ee;
+  --ink: #1a1825;
+  --ink-mid: #3a3548;
+  --ink-light: #7a7490;
+  --muted: #5e5873;
+  --line: #d8d0c0;
+  --blue-bg: #1c2740;
+  --blue-deep: #15203a;
+  --blue-line: #9fb4d6;
+  --blue-pale: #dbe6f7;
+  --display: "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+body{margin:0;background:var(--off-white);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue-line);outline-offset:3px}
+[hidden]{display:none !important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;margin:0;line-height:1.1;color:var(--ink);text-wrap:balance}
+.eyebrow{font-size:0.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);font-weight:500;margin:0 0 12px}
+
+/* site bar (matches the live site header) */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;background:var(--beige);border-bottom:1px solid var(--beige-dark)}
+.site-nav .logo{font-family:var(--display);font-style:italic;font-size:.95rem;color:var(--ink);text-decoration:none}
+.site-nav .logo span{font-style:normal;font-weight:500}
+.site-nav .stats{display:flex;gap:26px;font-size:.8rem;color:var(--ink-light);flex-wrap:wrap;letter-spacing:.04em}
+.site-nav .stats b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);font-weight:500;line-height:1}
+@media (max-width:720px){.site-nav{padding:1rem 1.25rem;flex-direction:column;align-items:flex-start;gap:12px}.site-nav .stats{gap:18px}}
+
+/* ---------- Overview page ---------- */
+.overview{min-height:100vh;display:flex;flex-direction:column}
+.building{position:relative;flex:1;padding:96px 0 104px;background:var(--blue-bg);color:#e8eef9}
+.building::before{content:"";position:absolute;inset:16px;border:1px solid rgba(159,180,214,.35);pointer-events:none}
+.building::after{content:"";position:absolute;inset:22px;border:1px dashed rgba(159,180,214,.22);pointer-events:none}
+.building .wrap{position:relative;z-index:1}
+.building .eyebrow{color:var(--blue-line)}
+.building h2{font-size:44px;color:#f2f5fb;margin-bottom:44px}
+.building .intro{color:#cfdcf0;max-width:46em;margin:0 0 40px;font-size:16px}
+.purpose{max-width:44em;margin:0 0 48px}
+.purpose p{margin:0 0 18px;color:#cfdcf0;font-size:16px;line-height:1.6}
+.purpose b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-line);font-weight:600;margin-bottom:6px}
+.intro-steps{list-style:none;margin:0 0 64px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;max-width:1040px}
+.intro-steps li{border-top:1px solid rgba(159,180,214,.4);padding-top:14px}
+.intro-steps .n{display:block;font-size:12px;letter-spacing:.16em;color:var(--blue-line);font-weight:600;margin-bottom:16px}
+.intro-steps p{margin:0;color:#e8eef9;font-size:16px;line-height:1.55}
+@media (max-width:960px){.intro-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}}
+@media (max-width:560px){.intro-steps{grid-template-columns:1fr;gap:20px}}
+
+/* cutaway: floor names in a column beside the building; the image's own label column is cropped away */
+.cutaway{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1100px;margin:0 auto 40px;background:#fff;border:1px solid rgba(159,180,214,.35)}
+.cut-nav{position:relative}
+.cut-stop{position:absolute;left:0;right:0;transform:translateY(-50%);display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 0 0 12px;font-size:14px;color:var(--ink-mid);white-space:nowrap;transition:color .2s}
+.cut-stop::after{content:"";flex:none;width:28px;height:1px;background:var(--blue-line);transition:background .2s,height .2s}
+.cut-stop:hover{color:var(--ink)}
+.cut-stop:hover::after{background:var(--ink-mid)}
+.cut-stop.on{color:var(--ink);font-weight:600}
+.cut-stop.on::after{background:var(--blue-bg);height:2px}
+.cut-stop:focus-visible{outline:2px solid var(--blue-bg);outline-offset:2px}
+.cut-img{position:relative;overflow:hidden}
+.cut-img img{display:block;width:116.3%;max-width:none;height:auto;margin-left:-16.3%}
+
+/* floor panel: sits below the cutaway */
+.panel{background:var(--off-white);color:var(--ink);padding:32px;border:1px solid rgba(159,180,214,.35);max-width:1200px;margin:0 auto}
+.panel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.panel .eyebrow{margin:0}
+.panel h3{font-size:38px;color:var(--ink);margin:8px 0 8px}
+.panel .desc{color:var(--ink-mid);margin:0 0 26px;max-width:40em}
+.move{display:flex;gap:22px;align-items:center}
+.move button{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-mid);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.move .disc{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;color:var(--ink);background:radial-gradient(circle at 35% 30%,#fbfbfa,#c9cacb 55%,#9ea0a3);border:1px solid #8b8e92;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.25),0 3px 6px rgba(26,24,37,.25);transition:box-shadow .15s,transform .15s}
+.move button:hover:not(:disabled) .disc{transform:translateY(1px)}
+.move button:active:not(:disabled) .disc{box-shadow:inset 0 3px 6px rgba(0,0,0,.35)}
+.move button:disabled{opacity:.35;cursor:default}
+.hint{font-size:.85rem;color:var(--muted);margin:0 0 14px}
+
+/* ground floor: office tile + glance */
+.ground{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:start}
+.office-tile{position:relative;display:block;width:100%;background:#fff;border:1px solid var(--line);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.office-tile:hover{border-color:var(--ink-mid);box-shadow:0 12px 24px -16px rgba(26,24,37,.35)}
+.office-tile .pic{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--beige)}
+.office-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.office-tile:hover img{transform:scale(1.02)}
+.tile-grid{display:grid;gap:16px;align-items:start}
+.office-tile.static{cursor:default}
+.office-tile.static .pic{aspect-ratio:auto;background:none}
+.office-tile.static img{width:100%;height:auto;object-fit:initial;display:block}
+.office-tile.static:hover{border-color:var(--line);box-shadow:none}
+.office-tile.static:hover img{transform:none}
+.week-tag{position:absolute;top:16px;left:16px;background:var(--blue-bg);color:#f2f5fb;padding:7px 12px;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.office-tile .cap{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 20px}
+.office-tile .ttl{display:block;font-family:var(--display);font-size:24px;font-weight:500;color:var(--ink);line-height:1.15}
+.office-tile .knob{display:block;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.office-tile .go{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink);white-space:nowrap}
+.glance{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.glance li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.glance span:first-child{color:var(--ink-light)}
+.glance b{color:var(--ink);font-weight:600;text-align:right}
+
+/* other floors: room cards with inline drawer */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.room{background:#fff;border:1px solid var(--line);padding:0;overflow:hidden;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column}
+.room:hover{border-color:var(--ink-mid);box-shadow:0 8px 18px -12px rgba(26,24,37,.3)}
+.room .body{display:flex;flex-direction:column;gap:6px;flex:1;padding:18px 18px 20px}
+.room .wk{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);font-weight:600}
+.room .ttl{display:block;font-family:var(--display);font-size:21px;font-weight:500;color:var(--ink);line-height:1.2}
+.room .knob{display:block;margin-top:auto;padding-top:12px;font-size:.82rem;color:var(--muted)}
+.room.on{border-color:var(--ink);background:var(--beige)}
+.drawer{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.drawer h4{font-size:26px;color:var(--ink);margin:0 0 14px}
+.files{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.file{display:flex;align-items:center;gap:16px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue-bg)}
+.file .ty{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-mid);min-width:94px}
+.file .nm{font-weight:600;color:var(--ink);flex:1}
+.file .mn{font-size:.82rem;color:var(--muted);white-space:nowrap}
+
+/* ---------- Room page ---------- */
+.roompage{min-height:100vh;display:flex;flex-direction:column;background:var(--off-white)}
+.roombar{background:var(--beige);border-bottom:1px solid var(--beige-dark)}
+.roombar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;max-width:none;padding-left:3rem;padding-right:3rem}
+@media (max-width:720px){.roombar .wrap{padding-left:1.25rem;padding-right:1.25rem}}
+.back{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);color:var(--ink);background:transparent;padding:8px 16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.back:hover{background:var(--ink);color:var(--off-white)}
+.trail{font-size:.85rem;color:var(--ink-mid)}
+.hero{position:relative;height:60vh;min-height:420px;max-height:620px;overflow:hidden;background:var(--beige)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .week-tag{top:28px;left:32px;font-size:.8rem;padding:9px 16px}
+.room-head{padding:52px 0 40px}
+.room-head .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
+.room-head h1{font-size:56px;line-height:1.06;color:var(--ink)}
+.room-head .sub{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);font-weight:500;margin:0 0 14px}
+.room-head p.desc{font-size:17px;color:var(--ink-mid);margin:0}
+.charter-link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;border:1px solid var(--blue-bg);color:var(--blue-bg);text-decoration:none;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.charter-link:hover{background:var(--blue-bg);color:var(--off-white)}
+.nav-links{display:flex;gap:24px;margin-left:auto;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;color:var(--ink-mid);text-decoration:none;white-space:nowrap}
+.nav-links a:hover{color:var(--blue-bg);text-decoration:underline}
+.room-facts{display:flex;gap:36px;margin-top:28px;flex-wrap:wrap}
+.room-facts div{font-size:.82rem;color:var(--ink-light)}
+.room-facts b{display:block;font-family:var(--display);font-size:24px;color:var(--ink);font-weight:500;line-height:1.1}
+.drawer-section{background:var(--beige);border-top:1px solid var(--beige-dark);padding:52px 0 64px;flex:1}
+.drawer-section .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.drawer-section h2{font-size:40px;margin-bottom:12px}
+.drawer-section .lede{color:var(--ink-mid);font-size:16px;margin:0}
+.file-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.file-card{display:flex;flex-direction:column;gap:10px;min-height:190px;background:var(--off-white);border:1px solid var(--beige-dark);border-top:3px solid var(--blue-bg);padding:22px 20px;color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.file-card:hover{background:#fff;border-color:var(--ink-mid)}
+.file-card:hover h4{text-decoration:underline}
+.file-card .no{font-size:.75rem;letter-spacing:.08em;color:var(--ink-light)}
+.file-card .ty{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-mid)}
+.file-card .ty-row{display:flex;align-items:center;gap:10px;color:var(--blue-bg)}
+.file-card .ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.file-card h4{font-size:23px;color:var(--ink)}
+.file-card p{margin:auto 0 0;font-size:.9rem;color:var(--ink-mid)}
+
+footer{background:var(--blue-bg);color:var(--blue-line);font-size:.82rem;padding:24px 0;text-align:center;letter-spacing:.02em}
+
+@media (max-width:1000px){
+  .ground,.drawer-section .wrap,.room-head .wrap{grid-template-columns:1fr;gap:32px}
+  .ground{grid-template-columns:1fr}
+  .rooms,.file-grid{grid-template-columns:1fr 1fr}
+  .room-head h1{font-size:46px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .building h2,.drawer-section h2{font-size:32px}
+  .panel{padding:20px}
+  .rooms,.file-grid{grid-template-columns:1fr}
+  .file{flex-wrap:wrap;gap:6px 12px}
+  .file .mn{width:100%}
+  .room-head h1{font-size:38px}
+  .hero{height:42vh;min-height:300px}
+}
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Office">
+    <a class="logo" href="#overview">The Strategic Linguist's <span>Headquarters</span></a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="index.html">Welcome</a>
+      <a href="charter.html">The Course Charter</a>
+    </nav>
+  </nav>
+
+  <!-- ============ PAGE 1: OVERVIEW (cutaway + floor card) ============ -->
+  <main class="view overview" id="overview" data-view="overview">
+    <section class="building" id="building">
+      <div class="wrap">
+        <p class="eyebrow">The building</p>
+        <div class="cutaway" id="cutaway">
+          <nav class="cut-nav" aria-label="Floors">
+            <button class="cut-stop" data-f="4" style="top:29%" aria-label="The Lab">The Lab</button>
+            <button class="cut-stop" data-f="3" style="top:41%" aria-label="Beyond the Office">Beyond the Office</button>
+            <button class="cut-stop" data-f="2" style="top:53.5%" aria-label="Mechanisms">Mechanisms</button>
+            <button class="cut-stop" data-f="1" style="top:59.5%" aria-label="The Lenses">The Lenses</button>
+            <button class="cut-stop" data-f="0" style="top:73%" aria-label="Orientation">Orientation</button>
+          </nav>
+          <div class="cut-img">
+            <img src="building-cutaway-v3.jpg" alt="Isometric cutaway of the building: reception on the ground floor, two floors of offices, and a rooftop office with a garden">
+          </div>
+        </div>
+
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
+    </section>
+    <footer>TSL HQ · Twelve weeks · One building</footer>
+  </main>
+
+  <!-- ============ PAGE 2: ROOM VIEW (Week 1, Orientation) ============ -->
+  <main class="view roompage" id="room" data-view="room" hidden>
+    <div class="roombar">
+      <div class="wrap">
+        <button class="back" id="backToBuilding">← Back to the building</button>
+        <span class="trail">Ground floor · Orientation · Week 1</span>
+      </div>
+    </div>
+    <section class="hero" aria-label="Picture of the Week 1 office">
+      <img src="reception-hall-v2.jpg" alt="Reception hall with carved wooden screen, brass pendant lights, teak reception desk and a leather lounge chair">
+      <span class="week-tag">Week 1</span>
+    </section>
+    <section class="room-head">
+      <div class="wrap">
+        <div>
+          <p class="sub">Week 1 · Reception</p>
+          <h1>Orientation</h1>
+        </div>
+        <div>
+          <p class="desc">The first room every learner walks into. A short tour of the course, the charter that sets out what it is for, and where to find everything in the building.</p>
+          <a class="charter-link" href="charter.html">Learn more about the curriculum <span aria-hidden="true">→</span></a>
+          <div class="room-facts">
+            <div><b>Week 1</b>Opens January 5</div>
+            <div><b>2 essays</b>and the Starter Guide</div>
+            <div><b>Ground</b>Orientation floor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="drawer-section">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">What's in this syllabus</p>
+          <h2>Start with the foundation</h2>
+          <p class="lede">The Starter Guide and two foundational essays open the building.</p>
+        </div>
+        <div class="file-grid" id="roomFiles"></div>
+      </div>
+    </section>
+    <footer>The Syllabus Building · Week 1 · Orientation</footer>
+  </main>
+
+  <!-- Pictures for the "coming soon" floors, cloned into their tiles by the script -->
+  <template id="pic-mech">
+    <img src="mechanisms-cabinets.jpg" alt="Carved wooden cabinets with lattice doors and display shelves, beside a dining area with an open courtyard">
+  </template>
+  <template id="pic-lab">
+    <img src="lab.jpg" alt="Rooftop garden with a timber pergola under bougainvillea, lounge seating and a sunken planting bed">
+  </template>
+  <template id="pic-beyond">
+    <img src="beyond-office.jpg" alt="Open-plan lounge under a timber ceiling, with a sweeping staircase and a tree in the central courtyard">
+  </template>
+  <template id="pic-lens1">
+    <img src="lenses-1.jpg" alt="Glass-walled meeting room with a walnut table, leather chairs and a view onto the garden">
+  </template>
+  <template id="pic-lens2">
+    <img src="lenses-2.jpg" alt="Small round dining table with leather chairs beside floor-to-ceiling glass onto the garden">
+  </template>
+  <template id="pic-lens3">
+    <img src="lenses-3.jpg" alt="Long walnut dining table with grey upholstered chairs under a sputnik chandelier">
+  </template>
+  <template id="pic-lens4">
+    <img src="lenses-4.jpg" alt="Executive boardroom with a long walnut table, carved wall panel and brass pendant lights">
+  </template>
+
+  <script>
+const floors = [
+  { label: "Ground", name: "Orientation", weeks: "Week 1", opens: "Opens January 5",
+    desc: "Linguistics is more than grammar. The Reception is where you'll learn about the building blocks of language and what pragmatics and sociolinguistics have to do with the workplace.",
+    rooms: [ { w: 1, t: "Orientation", picture: true, knob: "3 posts to get you started" } ] },
+  { label: "Floor 1", name: "The Lenses", weeks: "Weeks 2–4", opens: "Opens January 12",
+    comingSoon: true,
+    tiles: [ { key: "lens1", title: "The Sentence" }, { key: "lens2", title: "The Situation" }, { key: "lens3", title: "The Relationship" }, { key: "lens4", title: "The Institution" } ],
+    glance: [["Offices", "4"], ["Files", "12"], ["Opens", "January 12"], ["Floor", "1"]],
+    desc: "The basic linguistic frameworks explained, critiqued and seen in context of the workplace so you can use the right term for the right linguistic behaviours.",
+    rooms: [ { w: 2, t: "First lens" }, { w: 3, t: "Second lens" }, { w: 4, t: "Third lens" } ] },
+  { label: "Floor 1", name: "Mechanisms", weeks: "Weeks 5–8", opens: "Opens February 2",
+    comingSoon: true,
+    tiles: [ { key: "mech", title: "Mechanisms" } ],
+    glance: [["Cabinets", "4"], ["Files", "12"], ["Opens", "February 2"], ["Floor", "1"]],
+    desc: "Building on the foundations of linguistic frameworks on this floor, open the cabinets to see how these theories work underneath the words we use every day.",
+    rooms: [ { w: 5, t: "First mechanism" }, { w: 6, t: "Second mechanism" }, { w: 7, t: "Third mechanism" }, { w: 8, t: "Fourth mechanism" } ] },
+  { label: "Floor 2", name: "Beyond the Office", weeks: "Weeks 9–10", opens: "Opens March 2",
+    comingSoon: true,
+    tiles: [ { key: "beyond", title: "Beyond the Office" } ],
+    glance: [["Offices", "2"], ["Files", "9"], ["Opens", "March 2"], ["Floor", "2"]],
+    desc: "This floor helps you see the bigger picture of what this language does to the people who work in these systems and the new colleague in the room: LLMs.",
+    rooms: [ { w: 9, t: "Outside the office" }, { w: 10, t: "Working in the field" } ] },
+  { label: "Floor 3", name: "The Lab", weeks: "Weeks 11–12", opens: "Opens March 16 · Ends March 30",
+    comingSoon: true,
+    tiles: [ { key: "lab", title: "The Lab" } ],
+    glance: [["Offices", "2"], ["Files", "7"], ["Opens", "March 16"], ["Floor", "3"]],
+    desc: "The Field Guides, Mental Models and Syllabi that help piece all of this work together, so you can identify and reflect on the language we're surrounded by every day.",
+    rooms: [ { w: 11, t: "Experiment" }, { w: 12, t: "Final build" } ] }
+];
+// Placeholder drawer for rooms that have no content yet
+const files = [
+  { ty: "Lesson notes", nm: "Session notes", d: "Placeholder. Replace with this office's first file." },
+  { ty: "Worksheet", nm: "Practice sheet", d: "Placeholder. Replace with this office's second file." },
+  { ty: "Reflection", nm: "Notes to self", d: "Placeholder. Replace with this office's third file." }
+];
+// Week 1 (Orientation): the two Stage 0 essays and the Starter Guide, each linked
+const orientationFiles = [
+  { ty: "Guide", nm: "The Starter Guide", d: "A compact introduction to the field and to the method used here.", url: "https://strategiclinguist.gumroad.com/l/starterguide" },
+  { ty: "Essay", nm: "You Use Language Every Day. Here's Why That Doesn't Make You a Linguist", d: "The gap between fluency and analysis.", url: "https://thestrategiclinguist.substack.com/p/you-use-language-every-day-heres" },
+  { ty: "Essay", nm: "Understanding the Fundamentals of Language", d: "The building blocks the rest of the archive draws on.", url: "https://thestrategiclinguist.substack.com/p/understanding-the-fundamentals-of" },
+];
+floors.forEach(f => f.rooms.forEach(r => { if (!r.files) r.files = files.map(x => [x.ty, x.nm]); }));
+floors[0].rooms[0].files = orientationFiles.map(x => [x.ty, x.nm]);
+
+// Views
+function showView(name){
+  document.querySelectorAll('.view').forEach(v => v.hidden = v.dataset.view !== name);
+  window.scrollTo(0, 0);
+}
+function openRoom(){ renderRoomFiles(); showView('room'); }
+document.getElementById('backToBuilding').addEventListener('click', () => { curFloor = 0; curRoom = null; render(); showView('overview'); });
+
+const readIcon = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5c3-1.5 6.5-1.5 10 .5 3.5-2 7-2 10-.5v13c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg>';
+const audioIcon = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>';
+
+function renderRoomFiles(){
+  document.getElementById('roomFiles').innerHTML = orientationFiles.map((x, k) => `
+    <a class="file-card" href="${x.url}" target="_blank" rel="noopener">
+      <span class="no">File 1.${k+1}</span>
+      <span class="ty-row">${x.media === 'audio' ? audioIcon : readIcon}<span class="ty">${x.ty}</span></span>
+      <h4>${x.nm}</h4>
+      <p>${x.d}</p>
+    </a>`).join('');
+}
+
+// Overview: pins on the cutaway choose a floor; opens on Orientation (index 0)
+const panel = document.getElementById('panel');
+const markers = [...document.querySelectorAll('.cut-stop')];
+let curFloor = 0, curRoom = null;
+
+markers.forEach(m => m.addEventListener('click', () => go(+m.dataset.f)));
+
+function go(i){ curFloor = Math.max(0, Math.min(floors.length-1, i)); curRoom = null; render(); }
+
+function renderFloors(){
+  markers.forEach(m => {
+    const on = +m.dataset.f === curFloor;
+    m.classList.toggle('on', on);
+    m.setAttribute('aria-current', on ? 'true' : 'false');
+  });
+}
+
+function render(){
+  renderFloors();
+  const f = floors[curFloor];
+  const top = curFloor === floors.length-1, bottom = curFloor === 0;
+  const isGround = curFloor === 0;
+  panel.innerHTML = `
+    <div class="panel-top">
+      <div>
+        <p class="eyebrow">${f.label} · ${f.weeks} · ${f.opens}</p>
+        <h3>${f.name}</h3>
+      </div>
+      <div class="move">
+        <button id="down" ${bottom?'disabled':''} aria-label="Go down one floor"><span class="disc">↓</span><span class="lbl">Down</span></button>
+        <button id="up" ${top?'disabled':''} aria-label="Go up one floor"><span class="disc">↑</span><span class="lbl">Up</span></button>
+      </div>
+    </div>
+    <p class="desc">${f.desc}</p>
+    <div id="body"></div>`;
+  document.getElementById('up').addEventListener('click',()=>go(curFloor+1));
+  document.getElementById('down').addEventListener('click',()=>go(curFloor-1));
+
+  const body = document.getElementById('body');
+  if (f.comingSoon) {
+    const tiles = f.tiles.map(t => `
+        <div class="office-tile static">
+          <span class="pic" data-key="${t.key}"></span>
+          <span class="cap">
+            <span><span class="ttl">${t.title}</span></span>
+            <span class="go">Coming soon</span>
+          </span>
+        </div>`).join('');
+    body.innerHTML = `
+      <div class="ground">
+        <div class="tile-grid" style="grid-template-columns:repeat(${f.tiles.length > 1 ? 2 : 1},minmax(0,1fr))">${tiles}</div>
+        <ul class="glance">${f.glance.map(([k,v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>
+      </div>`;
+    body.querySelectorAll('.pic[data-key]').forEach(slot => {
+      slot.appendChild(document.getElementById('pic-' + slot.dataset.key).content.cloneNode(true));
+    });
+    return;
+  }
+  if (isGround) {
+    const r = f.rooms[0];
+    body.innerHTML = `
+      <div class="ground">
+        <button class="office-tile" id="tile" aria-label="Open Week ${r.w}: ${r.t}">
+          <span class="pic">
+            <img src="reception-hall-v2.jpg" alt="Reception hall with carved wooden screen, brass pendant lights, teak reception desk and a leather lounge chair">
+            <span class="week-tag">Week ${r.w}</span>
+          </span>
+          <span class="cap">
+            <span><span class="ttl">${r.t}</span><span class="knob">${r.knob || `${r.files ? r.files.length : 3} files in drawer`}</span></span>
+            <span class="go">Open the room →</span>
+          </span>
+        </button>
+        <ul class="glance">
+          <li><span>Offices</span><b>1</b></li>
+          <li><span>Files</span><b>3</b></li>
+          <li><span>Opens</span><b>January</b></li>
+          <li><span>Floor</span><b>Ground</b></li>
+        </ul>
+      </div>`;
+    document.getElementById('tile').addEventListener('click', openRoom);
+    return;
+  }
+
+  body.innerHTML = `<p class="hint">Choose an office to open its filing drawer.</p><div class="rooms" id="rooms"></div><div id="drawer"></div>`;
+  const rooms = document.getElementById('rooms');
+  f.rooms.forEach((r,j)=>{
+    const b = document.createElement('button');
+    b.className = 'room' + (curRoom===j?' on':'');
+    b.setAttribute('aria-label', `Week ${r.w}: ${r.t}`);
+    b.innerHTML = `<span class="body"><span class="wk">Week ${r.w}</span><span class="ttl">${r.t}</span><span class="knob">${r.knob || `${r.files.length} files in drawer`}</span></span>`;
+    b.addEventListener('click',()=>{ curRoom=j; render(); });
+    rooms.appendChild(b);
+  });
+  if(curRoom!==null){
+    const r = f.rooms[curRoom];
+    document.getElementById('drawer').innerHTML = `
+      <div class="drawer">
+        <p class="eyebrow">Week ${r.w} · Filing drawer</p>
+        <h4>${r.t}</h4>
+        <ul class="files">${r.files.map(([ty,nm],k)=>`
+          <li class="file"><span class="ty">${ty}</span><span class="nm">${nm}</span><span class="mn">File ${r.w}.${k+1}</span></li>`).join('')}
+        </ul>
+      </div>`;
+  }
+}
+render();
+showView('overview');
+  </script>
+</body>
+</html>
