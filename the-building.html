@@ -167,6 +167,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:500;margin:0;line-height:1.1;
 .file-card .ty{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-mid)}
 .file-card .ty-row{display:flex;align-items:center;gap:10px;color:var(--blue-bg)}
 .file-card .ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.paid-badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:var(--blue-bg);color:var(--off-white);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:6px 10px}
+.paid-badge .ico{width:13px;height:13px;flex:none;stroke:currentColor;fill:none}
 .file-card h4{font-size:23px;color:var(--ink)}
 .file-card p{margin:auto 0 0;font-size:.9rem;color:var(--ink-mid)}
 
@@ -210,7 +212,7 @@ footer{background:var(--blue-bg);color:var(--blue-line);font-size:.82rem;padding
             <button class="cut-stop" data-f="3" style="top:41%" aria-label="Beyond the Office">Beyond the Office</button>
             <button class="cut-stop" data-f="2" style="top:53.5%" aria-label="Mechanisms">Mechanisms</button>
             <button class="cut-stop" data-f="1" style="top:59.5%" aria-label="The Lenses">The Lenses</button>
-            <button class="cut-stop" data-f="0" style="top:73%" aria-label="Orientation">Orientation</button>
+            <button class="cut-stop" data-f="0" style="top:73%" aria-label="The Basics">The Basics</button>
           </nav>
           <div class="cut-img">
             <img src="building-cutaway-v3.jpg" alt="Isometric cutaway of the building: reception on the ground floor, two floors of offices, and a rooftop office with a garden">
@@ -228,7 +230,7 @@ footer{background:var(--blue-bg);color:var(--blue-line);font-size:.82rem;padding
     <div class="roombar">
       <div class="wrap">
         <button class="back" id="backToBuilding">← Back to the building</button>
-        <span class="trail">Ground floor · Orientation · Week 1</span>
+        <span class="trail">Ground floor · The Basics · Week 1</span>
       </div>
     </div>
     <section class="hero" aria-label="Picture of the Week 1 office">
@@ -239,15 +241,14 @@ footer{background:var(--blue-bg);color:var(--blue-line);font-size:.82rem;padding
       <div class="wrap">
         <div>
           <p class="sub">Week 1 · Reception</p>
-          <h1>Orientation</h1>
+          <h1>Reception</h1>
         </div>
         <div>
           <p class="desc">The first room every learner walks into. A short tour of the course, the charter that sets out what it is for, and where to find everything in the building.</p>
-          <a class="charter-link" href="charter.html">Learn more about the curriculum <span aria-hidden="true">→</span></a>
-          <div class="room-facts">
+          <a class="charter-link" href="charter.html">Learn more about the curriculum <span aria-hidden="true">→</span></a>          <div class="room-facts">
             <div><b>Week 1</b>Opens January 5</div>
-            <div><b>2 essays</b>and the Starter Guide</div>
-            <div><b>Ground</b>Orientation floor</div>
+            <div><b>3 essays</b>and the Starter Guide</div>
+            <div><b>Ground</b>The Basics floor</div>
           </div>
         </div>
       </div>
@@ -257,12 +258,12 @@ footer{background:var(--blue-bg);color:var(--blue-line);font-size:.82rem;padding
         <div>
           <p class="eyebrow">What's in this syllabus</p>
           <h2>Start with the foundation</h2>
-          <p class="lede">The Starter Guide and two foundational essays open the building.</p>
+          <p class="lede">The Starter Guide and three essays open the building.</p>
         </div>
         <div class="file-grid" id="roomFiles"></div>
       </div>
     </section>
-    <footer>The Syllabus Building · Week 1 · Orientation</footer>
+    <footer>The Syllabus Building · Week 1 · Reception</footer>
   </main>
 
   <!-- Pictures for the "coming soon" floors, cloned into their tiles by the script -->
@@ -290,9 +291,9 @@ footer{background:var(--blue-bg);color:var(--blue-line);font-size:.82rem;padding
 
   <script>
 const floors = [
-  { label: "Ground", name: "Orientation", weeks: "Week 1", opens: "Opens January 5",
+  { label: "Ground", name: "The Basics", weeks: "Week 1", opens: "Opens January 5",
     desc: "Linguistics is more than grammar. The Reception is where you'll learn about the building blocks of language and what pragmatics and sociolinguistics have to do with the workplace.",
-    rooms: [ { w: 1, t: "Orientation", picture: true, knob: "3 posts to get you started" } ] },
+    rooms: [ { w: 1, t: "Reception", picture: true, knob: "4 files to get you started" } ] },
   { label: "Floor 1", name: "The Lenses", weeks: "Weeks 2–4", opens: "Opens January 12",
     comingSoon: true,
     tiles: [ { key: "lens1", title: "The Sentence" }, { key: "lens2", title: "The Situation" }, { key: "lens3", title: "The Relationship" }, { key: "lens4", title: "The Institution" } ],
@@ -326,9 +327,10 @@ const files = [
 ];
 // Week 1 (Orientation): the two Stage 0 essays and the Starter Guide, each linked
 const orientationFiles = [
-  { ty: "Guide", nm: "The Starter Guide", d: "A compact introduction to the field and to the method used here.", url: "https://strategiclinguist.gumroad.com/l/starterguide" },
+  { ty: "Guide", nm: "The Starter Guide", d: "A compact introduction to the field and to the method used here.", url: "https://thestrategiclinguist.substack.com/perks/0c5bffd1-d825-41ab-9dfd-98ee2004c58b", paid: true },
   { ty: "Essay", nm: "You Use Language Every Day. Here's Why That Doesn't Make You a Linguist", d: "The gap between fluency and analysis.", url: "https://thestrategiclinguist.substack.com/p/you-use-language-every-day-heres" },
   { ty: "Essay", nm: "Understanding the Fundamentals of Language", d: "The building blocks the rest of the archive draws on.", url: "https://thestrategiclinguist.substack.com/p/understanding-the-fundamentals-of" },
+  { ty: "Essay", nm: "The Rule That Never Really Was: What 7-38-55 Actually Means", d: "A closer look at what the 7-38-55 figure means.", url: "https://thestrategiclinguist.substack.com/p/the-rule-that-never-was-what-7-38" },
 ];
 floors.forEach(f => f.rooms.forEach(r => { if (!r.files) r.files = files.map(x => [x.ty, x.nm]); }));
 floors[0].rooms[0].files = orientationFiles.map(x => [x.ty, x.nm]);
@@ -343,12 +345,14 @@ document.getElementById('backToBuilding').addEventListener('click', () => { curF
 
 const readIcon = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5c3-1.5 6.5-1.5 10 .5 3.5-2 7-2 10-.5v13c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg>';
 const audioIcon = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>';
+const lockIcon = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
 function renderRoomFiles(){
   document.getElementById('roomFiles').innerHTML = orientationFiles.map((x, k) => `
     <a class="file-card" href="${x.url}" target="_blank" rel="noopener">
       <span class="no">File 1.${k+1}</span>
       <span class="ty-row">${x.media === 'audio' ? audioIcon : readIcon}<span class="ty">${x.ty}</span></span>
+      ${x.paid ? `<span class="paid-badge">${lockIcon}<span>For paid readers</span></span>` : ''}
       <h4>${x.nm}</h4>
       <p>${x.d}</p>
     </a>`).join('');
@@ -428,7 +432,7 @@ function render(){
         </button>
         <ul class="glance">
           <li><span>Offices</span><b>1</b></li>
-          <li><span>Files</span><b>3</b></li>
+          <li><span>Files</span><b>4</b></li>
           <li><span>Opens</span><b>January</b></li>
           <li><span>Floor</span><b>Ground</b></li>
         </ul>
@@ -461,6 +465,10 @@ function render(){
 }
 render();
 showView('overview');
+// Deep links from the charter: the-building.html#lenses opens that floor
+const floorAnchors = { basics: 0, lenses: 1, mechanisms: 2, beyond: 3, lab: 4 };
+const startFloor = floorAnchors[location.hash.slice(1)];
+if (startFloor !== undefined) { go(startFloor); document.getElementById('panel').scrollIntoView({ block: 'start' }); }
   </script>
 </body>
 </html>

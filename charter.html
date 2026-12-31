@@ -76,7 +76,33 @@ h1 em{font-style:italic;color:var(--blue-bg)}
 .arc .sub{color:var(--ink-mid);font-size:18px;max-width:40em;margin:0 0 44px;line-height:1.6}
 .steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
 .steps::before{content:"";position:absolute;left:23px;right:calc((100% - 112px) / 5 - 23px);top:21px;height:3px;background:linear-gradient(90deg,var(--blue-line),var(--blue-bg))}
-.step{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.step{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-decoration:none;color:inherit;padding:10px;margin:-10px;border-radius:6px;transition:background .2s}
+.step:hover{background:rgba(255,255,255,.6)}
+.step:hover h3{text-decoration:underline}
+/* stages as a dial: the arc, beads, numbered nodes and base bar follow the brass dial motif */
+.dial-wrap{margin:0 0 8px;padding:0}
+.dial{display:block;width:100%;height:auto;max-width:960px;margin:0 auto;overflow:visible}
+.dial .band{fill:var(--blue-bg)}
+.dial .bead{fill:none;stroke:var(--blue-line);stroke-width:2;stroke-dasharray:1 9;stroke-linecap:round}
+.dial .base{fill:var(--blue-bg)}
+.dial .bracket{fill:none;stroke:var(--ink-mid);stroke-width:2}
+.dial .bl{fill:var(--ink-mid);font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.14em}
+.dial .brass{fill:url(#brass);stroke:#4a3414;stroke-width:1}
+.dial .hole{fill:#1c2740}
+.dial .hub{fill:url(#brass);stroke:#4a3414;stroke-width:2}
+.dial .hub-core{fill:#1c2740;stroke:#b08a3e;stroke-width:2}
+.dial .fl{fill:var(--ink-light);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em}
+.dial .wk{fill:var(--blue-bg);font-family:var(--sans);font-size:14px;font-weight:600}
+.dial .nm{fill:var(--ink);font-family:var(--display);font-size:22px;font-weight:500;transition:fill .2s}
+.dial .dot{fill:var(--off-white);stroke:var(--blue-bg);stroke-width:2.5;transition:fill .4s}
+.dial .dot.on{fill:var(--blue-line);stroke:var(--off-white);stroke-width:3}
+.dial .stage{cursor:pointer}
+.dial .stage:hover .nm,.dial .stage:focus-visible .nm{fill:var(--blue-bg);text-decoration:underline}
+.dial .stage:focus-visible{outline:none}
+.dial .needle{transform-box:view-box;transform-origin:550px 500px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.dial .needle,.dial .dot{transition:none}}
+@media (min-width:701px){.steps{display:none}}
+@media (max-width:700px){.dial-wrap{display:none}}
 .step .dot{width:46px;height:46px;border-radius:8px;background:linear-gradient(#fbfaf6,#ebe6da);border:1px solid #b9b19f;box-shadow:inset 0 -3px 0 rgba(26,24,37,.12),0 2px 4px rgba(26,24,37,.12);display:grid;place-items:center;font-family:var(--sans);font-size:16px;font-weight:600;color:var(--ink-mid);position:relative;z-index:1;margin-bottom:10px}
 .step .dot::before{content:"";position:absolute;inset:4px;border-radius:5px;border:1px solid rgba(26,24,37,.08)}
 .step:last-child .dot{background:linear-gradient(#2d3b5c,var(--blue-bg));border-color:var(--blue-bg);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 4px rgba(159,180,214,.35)}
@@ -91,6 +117,16 @@ h1 em{font-style:italic;color:var(--blue-bg)}
 .close .label{color:var(--blue-line)}
 .close h2{font-size:36px;margin:0 0 16px;color:var(--off-white);max-width:30em}
 .close p{margin:0;font-size:17px;color:var(--blue-pale);max-width:42em;line-height:1.6}
+.close .close-link{margin-top:24px}
+.close .close-link a{color:var(--off-white);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* where the material comes from */
+.source{padding:56px 0 0}
+.source-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue-bg);padding:28px 32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:52em}
+.source-card p{margin:0;font-size:16px;color:var(--ink-mid);line-height:1.6}
+.source-card .label{margin:0}
+.sub-link{display:inline-flex;align-items:center;gap:10px;margin-top:6px;border:1px solid var(--blue-bg);color:var(--blue-bg);text-decoration:none;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.sub-link:hover{background:var(--blue-bg);color:var(--off-white)}
 
 footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:24px 0;text-align:center}
 
@@ -138,6 +174,16 @@ footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:
    <p>People who use language at work every day and want to understand what it's doing. You don't need a linguistics background.</p>
   </div>
 
+  <section class="source">
+   <div class="wrap">
+    <div class="source-card">
+     <p class="label">Where the material comes from</p>
+     <p>Everything in TSL HQ comes from my Substack, both free and paid. Browsing the building is free. Some links lead to paid posts, marked with a lock, which need a paid subscription to read.</p>
+     <a class="sub-link" href="https://thestrategiclinguist.substack.com/">Subscribe on Substack <span aria-hidden="true">→</span></a>
+    </div>
+   </div>
+  </section>
+
   <section class="scope">
    <div class="wrap">
     <div class="cols">
@@ -163,39 +209,94 @@ footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:
   <section class="arc">
    <div class="wrap">
     <p class="eyebrow">How the course works</p>
-    <h2>Your learning, floor by floor</h2>
-    <p class="sub">Every floor of the building carries a learning path, climbing from orientation to the rooftop, where you can learn how to observe language on your own with my guides.</p>
+    <h2>Your learning path</h2>
+    <p class="sub">Every floor of the building carries a learning path, climbing from the basics to the rooftop, where you can learn how to observe language on your own with my guides. Select a stage to open its floor in the building.</p>
+    <figure class="dial-wrap">
+     <svg class="dial" viewBox="0 0 1100 530" role="img" aria-labelledby="dialTitle">
+      <title id="dialTitle">The five stages of the course. Select a stage to open its floor in the building.</title>
+      <path class="band" d="M170 500 A380 380 0 0 1 930 500 L870 500 A320 320 0 0 0 230 500 Z"/>
+      <path class="bead" d="M250 500 A300 300 0 0 1 850 500"/>
+      <rect class="base" x="190" y="500" width="720" height="16"/>
+
+      <defs>
+       <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ecd594"/>
+        <stop offset=".5" stop-color="#b08a3e"/>
+        <stop offset="1" stop-color="#6e5121"/>
+       </linearGradient>
+      </defs>
+
+      <text class="wk" x="270" y="492" text-anchor="middle">Week 1</text>
+      <text class="wk" x="359" y="314" text-anchor="middle">Weeks 2–4</text>
+      <text class="wk" x="550" y="236" text-anchor="middle">Weeks 5–8</text>
+      <text class="wk" x="741" y="314" text-anchor="middle">Weeks 9–10</text>
+      <text class="wk" x="820" y="492" text-anchor="middle">Weeks 11–12</text>
+
+      <g class="needle" id="needle" style="transform:rotate(-90deg)">
+       <path class="brass" d="M550 526 L556 510 L550 500 L544 510 Z"/>
+       <path class="brass" d="M546.5 500 L549 330 L551 330 L553.5 500 Z"/>
+       <path class="brass" d="M550 418 L559 440 L550 462 L541 440 Z"/>
+       <circle class="hole" cx="550" cy="440" r="2.4"/>
+       <circle class="brass" cx="550" cy="484" r="5"/>
+       <circle class="brass" cx="550" cy="330" r="5"/>
+       <path class="brass" d="M550 286 C556 300 557 316 550 326 C543 316 544 300 550 286 Z"/>
+      </g>
+      <circle class="hub" cx="550" cy="500" r="40"/>
+      <circle class="hub-core" cx="550" cy="500" r="13"/>
+
+      <a class="stage" href="the-building.html#basics" data-key="basics">
+       <circle class="dot" cx="200" cy="500" r="13"/>
+       <text class="nm" x="170" y="490" text-anchor="end">The Basics</text>
+      </a>
+      <a class="stage" href="the-building.html#lenses" data-key="lenses">
+       <circle class="dot" cx="303" cy="253" r="13"/>
+       <text class="nm" x="249" y="207" text-anchor="end">The Lenses</text>
+      </a>
+      <a class="stage" href="the-building.html#mechanisms" data-key="mechanisms">
+       <circle class="dot" cx="550" cy="150" r="13"/>
+       <text class="nm" x="550" y="75" text-anchor="middle">Mechanisms</text>
+      </a>
+      <a class="stage" href="the-building.html#beyond" data-key="beyond">
+       <circle class="dot" cx="797" cy="253" r="13"/>
+       <text class="nm" x="851" y="207" text-anchor="start">Beyond the Office</text>
+      </a>
+      <a class="stage" href="the-building.html#lab" data-key="lab">
+       <circle class="dot" cx="900" cy="500" r="13"/>
+       <text class="nm" x="930" y="490" text-anchor="start">The Lab</text>
+      </a>
+     </svg>
+    </figure>
     <div class="steps">
-     <div class="step">
+     <a class="step" href="the-building.html#basics">
       <span class="dot">G</span><span class="fl">Ground</span>
-      <h3>Orientation</h3>
+      <h3>The Basics</h3>
       <span class="wk">Week 1</span>
       <p>Learn the basics about language that goes beyond grammar.</p>
-     </div>
-     <div class="step">
+     </a>
+     <a class="step" href="the-building.html#lenses">
       <span class="dot">1</span><span class="fl">Floor 1</span>
       <h3>The Lenses</h3>
       <span class="wk">Weeks 2–4</span>
       <p>Learn the foundations of sociolinguistic and pragmatic theories.</p>
-     </div>
-     <div class="step">
+     </a>
+     <a class="step" href="the-building.html#mechanisms">
       <span class="dot">1</span><span class="fl">Floor 1</span>
       <h3>Mechanisms</h3>
       <span class="wk">Weeks 5–8</span>
       <p>See how these mechanisms work in real workplace situations.</p>
-     </div>
-     <div class="step">
+     </a>
+     <a class="step" href="the-building.html#beyond">
       <span class="dot">2</span><span class="fl">Floor 2</span>
       <h3>Beyond the Office</h3>
       <span class="wk">Weeks 9–10</span>
       <p>See how these building blocks compound to the bigger picture of how language influences the workplace.</p>
-     </div>
-     <div class="step">
+     </a>
+     <a class="step" href="the-building.html#lab">
       <span class="dot">3</span><span class="fl">Floor 3</span>
       <h3>The Lab</h3>
       <span class="wk">Weeks 11–12</span>
       <p>Use my guides and mental models to observe this language for yourself and reflect on what you're reading in the moment.</p>
-     </div>
+     </a>
     </div>
    </div>
   </section>
@@ -204,10 +305,35 @@ footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:
    <div class="wrap">
     <p class="label">By the end</p>
     <h2>Name the mechanisms at work, and choose your response</h2>
-    <p>You'll be able to name the mechanisms at play in a conversation you're in, explain why it's unfolding the way it is, and choose your next move with that understanding in view.</p>
-   </div>
+    <p>You'll be able to name the mechanisms at play in a conversation you're in, explain why it's unfolding the way it is, and choose your next move with that understanding in view.</p>   </div>
   </section>
 
   <footer>The Strategic Linguist's Headquarters · Course charter</footer>
+<script>
+// The needle points at the stage you choose, then the floor opens in the building
+(function () {
+  const needle = document.getElementById('needle');
+  const angles = { basics: 180, lenses: 135, mechanisms: 90, beyond: 45, lab: 0 };
+  const dots = {};
+  document.querySelectorAll('.stage').forEach(a => { dots[a.dataset.key] = a.querySelector('.dot'); });
+
+  function point(key) {
+    needle.style.transform = 'rotate(' + (90 - angles[key]) + 'deg)';
+    Object.keys(dots).forEach(k => dots[k].classList.toggle('on', k === key));
+  }
+
+  document.querySelectorAll('.stage').forEach(a => {
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      point(a.dataset.key);
+      const href = a.getAttribute('href');
+      setTimeout(() => { window.location.href = href; }, 650);
+    });
+  });
+
+  point('basics');
+})();
+</script>
  </body>
 </html>
