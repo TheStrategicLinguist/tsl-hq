@@ -93,12 +93,20 @@ h1 em{font-style:italic;color:var(--blue-bg)}
 .dial .hub-core{fill:#1c2740;stroke:#b08a3e;stroke-width:2}
 .dial .fl{fill:var(--ink-light);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em}
 .dial .wk{fill:var(--blue-bg);font-family:var(--sans);font-size:14px;font-weight:600}
-.dial .nm{fill:var(--ink);font-family:var(--display);font-size:22px;font-weight:500;transition:fill .2s}
-.dial .dot{fill:var(--off-white);stroke:var(--blue-bg);stroke-width:2.5;transition:fill .4s}
-.dial .dot.on{fill:var(--blue-line);stroke:var(--off-white);stroke-width:3}
-.dial .stage{cursor:pointer}
-.dial .stage:hover .nm,.dial .stage:focus-visible .nm{fill:var(--blue-bg);text-decoration:underline}
-.dial .stage:focus-visible{outline:none}
+.dial .nm{fill:var(--ink);font-family:var(--display);font-size:25px;font-weight:600;transition:fill .2s}
+.dial .dot{fill:url(#brass);stroke:#4a3414;stroke-width:1.5;cursor:pointer;transition:stroke-width .2s}
+.dial .dot:hover{stroke-width:3}
+.dial .dot.on{stroke:var(--ink);stroke-width:3}
+.dial .dot:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
+.dial a{cursor:pointer}
+.dial a:hover .nm,.dial a:focus-visible .nm{fill:var(--blue-bg);text-decoration:underline}
+.dial a:focus-visible{outline:none}
+.dial-hint{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--blue-bg);margin:0 0 18px}
+.dial-hint::before{content:"";width:32px;height:2px;background:var(--blue-bg);flex:none}
+.dial-cta{display:flex;justify-content:center;margin:26px 0 0}
+.cta-btn{display:inline-flex;align-items:center;gap:12px;background:var(--blue-bg);color:var(--off-white);text-decoration:none;border-radius:999px;padding:16px 30px;font-size:15px;font-weight:600;box-shadow:0 12px 24px -14px rgba(26,24,37,.6);transition:background .2s}
+.cta-btn:hover{background:var(--ink)}
+.cta-btn:focus-visible{outline:2px solid var(--blue-bg);outline-offset:4px}
 .dial .needle{transform-box:view-box;transform-origin:550px 500px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){.dial .needle,.dial .dot{transition:none}}
 @media (min-width:701px){.steps{display:none}}
@@ -210,13 +218,14 @@ footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:
    <div class="wrap">
     <p class="eyebrow">How the course works</p>
     <h2>Your learning path</h2>
-    <p class="sub">Every floor of the building carries a learning path, climbing from the basics to the rooftop, where you can learn how to observe language on your own with my guides. Select a stage to open its floor in the building.</p>
+    <p class="sub">Every floor of the building carries a learning path, climbing from the basics to the rooftop, where you can learn how to observe language on your own with my guides.</p>
+    <p class="dial-hint">Explore the building, click on a name to open</p>
     <figure class="dial-wrap">
-     <svg class="dial" viewBox="0 0 1100 530" role="img" aria-labelledby="dialTitle">
-      <title id="dialTitle">The five stages of the course. Select a stage to open its floor in the building.</title>
+     <svg class="dial" viewBox="0 0 1100 570" role="img" aria-labelledby="dialTitle">
+      <title id="dialTitle">The five stages of the course. Click a gold marker to point the needle at a floor.</title>
       <path class="band" d="M170 500 A380 380 0 0 1 930 500 L870 500 A320 320 0 0 0 230 500 Z"/>
       <path class="bead" d="M250 500 A300 300 0 0 1 850 500"/>
-      <rect class="base" x="190" y="500" width="720" height="16"/>
+      <rect class="base" x="170" y="500" width="760" height="16"/>
 
       <defs>
        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
@@ -244,28 +253,31 @@ footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:
       <circle class="hub" cx="550" cy="500" r="40"/>
       <circle class="hub-core" cx="550" cy="500" r="13"/>
 
-      <a class="stage" href="the-building.html#basics" data-key="basics">
-       <circle class="dot" cx="200" cy="500" r="13"/>
-       <text class="nm" x="170" y="490" text-anchor="end">The Basics</text>
-      </a>
-      <a class="stage" href="the-building.html#lenses" data-key="lenses">
-       <circle class="dot" cx="303" cy="253" r="13"/>
-       <text class="nm" x="249" y="207" text-anchor="end">The Lenses</text>
-      </a>
-      <a class="stage" href="the-building.html#mechanisms" data-key="mechanisms">
-       <circle class="dot" cx="550" cy="150" r="13"/>
-       <text class="nm" x="550" y="75" text-anchor="middle">Mechanisms</text>
-      </a>
-      <a class="stage" href="the-building.html#beyond" data-key="beyond">
-       <circle class="dot" cx="797" cy="253" r="13"/>
-       <text class="nm" x="851" y="207" text-anchor="start">Beyond the Office</text>
-      </a>
-      <a class="stage" href="the-building.html#lab" data-key="lab">
-       <circle class="dot" cx="900" cy="500" r="13"/>
-       <text class="nm" x="930" y="490" text-anchor="start">The Lab</text>
-      </a>
+      <g class="stage">
+       <a href="the-building.html#basics"><text class="nm" x="200" y="552" text-anchor="middle">The Basics</text></a>
+       <circle class="dot" data-key="basics" cx="200" cy="500" r="13" tabindex="0" role="button" aria-label="Point the needle at The Basics"/>
+      </g>
+      <g class="stage">
+       <a href="the-building.html#lenses"><text class="nm" x="249" y="207" text-anchor="end">The Lenses</text></a>
+       <circle class="dot" data-key="lenses" cx="303" cy="253" r="13" tabindex="0" role="button" aria-label="Point the needle at The Lenses"/>
+      </g>
+      <g class="stage">
+       <a href="the-building.html#mechanisms"><text class="nm" x="550" y="75" text-anchor="middle">Mechanisms</text></a>
+       <circle class="dot" data-key="mechanisms" cx="550" cy="150" r="13" tabindex="0" role="button" aria-label="Point the needle at Mechanisms"/>
+      </g>
+      <g class="stage">
+       <a href="the-building.html#beyond"><text class="nm" x="851" y="207" text-anchor="start">Beyond the Office</text></a>
+       <circle class="dot" data-key="beyond" cx="797" cy="253" r="13" tabindex="0" role="button" aria-label="Point the needle at Beyond the Office"/>
+      </g>
+      <g class="stage">
+       <a href="the-building.html#lab"><text class="nm" x="900" y="552" text-anchor="middle">The Lab</text></a>
+       <circle class="dot" data-key="lab" cx="900" cy="500" r="13" tabindex="0" role="button" aria-label="Point the needle at The Lab"/>
+      </g>
      </svg>
     </figure>
+    <div class="dial-cta">
+     <a class="cta-btn" id="cta" href="the-building.html#basics"><span class="cta-label">Go to The Basics</span> <span aria-hidden="true">→</span></a>
+    </div>
     <div class="steps">
      <a class="step" href="the-building.html#basics">
       <span class="dot">G</span><span class="fl">Ground</span>
@@ -313,22 +325,23 @@ footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:
 // The needle points at the stage you choose, then the floor opens in the building
 (function () {
   const needle = document.getElementById('needle');
+  const cta = document.getElementById('cta');
   const angles = { basics: 180, lenses: 135, mechanisms: 90, beyond: 45, lab: 0 };
-  const dots = {};
-  document.querySelectorAll('.stage').forEach(a => { dots[a.dataset.key] = a.querySelector('.dot'); });
+  const names = { basics: 'The Basics', lenses: 'The Lenses', mechanisms: 'Mechanisms', beyond: 'Beyond the Office', lab: 'The Lab' };
+  const dots = [...document.querySelectorAll('.dot')];
 
+  // Clicking a gold marker swings the needle and points the call to action at that floor.
   function point(key) {
     needle.style.transform = 'rotate(' + (90 - angles[key]) + 'deg)';
-    Object.keys(dots).forEach(k => dots[k].classList.toggle('on', k === key));
+    dots.forEach(d => d.classList.toggle('on', d.dataset.key === key));
+    cta.href = 'the-building.html#' + key;
+    cta.querySelector('.cta-label').textContent = 'Go to ' + names[key];
   }
 
-  document.querySelectorAll('.stage').forEach(a => {
-    a.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      point(a.dataset.key);
-      const href = a.getAttribute('href');
-      setTimeout(() => { window.location.href = href; }, 650);
+  dots.forEach(d => {
+    d.addEventListener('click', () => point(d.dataset.key));
+    d.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); point(d.dataset.key); }
     });
   });
 
