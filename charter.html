@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
- <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Course Charter · The Strategic Linguist's Headquarters</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course Charter · The Strategic Linguist's Headquarters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
 :root{
   --beige:#e9e3d6;
   --beige-dark:#d8d0c0;
@@ -18,6 +18,7 @@
   --muted:#5e5873;
   --line:#d8d0c0;
   --blue-bg:#1c2740;
+  --blue-deep:#15203a;
   --blue-line:#9fb4d6;
   --blue-pale:#dbe6f7;
   --display:"Playfair Display",Georgia,serif;
@@ -25,75 +26,46 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--beige);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;line-height:1.08}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-light);font-weight:600;margin:0 0 18px}
-.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-light);font-weight:600;margin:0 0 12px}
+body{background:var(--beige);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-bg)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue-bg);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;line-height:1.1;color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px);box-sizing:border-box}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;align-items:start}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols>div{padding:0 36px}
+.cols>div:first-child{padding-left:0}
+.cols>div+div{border-left:1px solid var(--line)}
+.rule{list-style:none;margin:0;padding:0}
+.rule li{padding:18px 0;border-top:1px solid var(--line);color:var(--ink-mid)}
+.rule li:last-child{border-bottom:1px solid var(--line)}
+.rule li.no{color:var(--muted)}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:0 0 14px}
 
-/* top nav */
-.site-nav{background:var(--off-white);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px}
-.logo{font-family:var(--display);font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
-.logo span{font-style:italic;color:var(--blue-bg)}
-.nav-links{display:flex;gap:24px;align-items:center}
-.nav-links a{font-size:14px;font-weight:500;color:var(--ink-mid);text-decoration:none;white-space:nowrap}
-.nav-links a:hover{color:var(--blue-bg);text-decoration:underline}
+/* buttons: flat fill, a light top edge and a short contact shadow */
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--blue-bg);color:var(--off-white);text-decoration:none;border-radius:999px;padding:16px 30px;font-size:15px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(26,24,37,.25);transition:background .2s,box-shadow .2s}
+.btn:hover{background:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(26,24,37,.3)}
+.btn:focus-visible{outline:2px solid var(--blue-bg);outline-offset:4px}
+.text-link{color:var(--blue-bg);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.offer-btn{display:inline-flex;align-items:center;gap:12px;background:var(--off-white);color:var(--blue-bg);text-decoration:none;border-radius:999px;padding:16px 30px;font-size:15px;font-weight:600;box-shadow:inset 0 -1px 0 rgba(26,24,37,.15),0 2px 4px rgba(0,0,0,.3);transition:background .2s,box-shadow .2s}
+.offer-btn:hover{background:var(--blue-pale);box-shadow:inset 0 -1px 0 rgba(26,24,37,.15),0 1px 2px rgba(0,0,0,.3)}
+.offer-btn:focus-visible{outline:2px solid var(--off-white);outline-offset:4px}
 
-/* hero */
-.hero{padding:64px 0 56px;background:var(--off-white);border-bottom:1px solid var(--line)}
-.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end}
-h1{font-size:60px;line-height:1.04;margin:0;text-wrap:balance}
-h1 em{font-style:italic;color:var(--blue-bg)}
-.intro{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue-bg);padding:30px 32px}
-.intro p{font-size:17px;color:var(--ink-mid);margin:0 0 14px;line-height:1.6}
-.intro p:last-child{margin-bottom:0}
-
-/* who it's for */
-.who{padding-top:56px}
-.who p{font-size:18px;color:var(--ink-mid);max-width:40em;margin:0;line-height:1.6}
-
-/* gets / won't get */
-.scope{padding:72px 0 16px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.col{background:var(--off-white);border:1px solid var(--line);border-top:3px solid var(--blue-bg);padding:28px 26px 30px;display:flex;flex-direction:column;gap:14px}
-.col h3{font-size:24px;color:var(--ink)}
-.col ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.col li{font-size:15px;color:var(--ink-mid);padding-left:18px;position:relative;line-height:1.55}
-.col li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--blue-bg)}
-/* what you'll get: solid card, ticks */
-.cols .col:first-child{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue-bg);box-shadow:0 14px 28px -20px rgba(26,24,37,.45)}
-.cols .col:first-child li::before{content:"✓";top:0;width:auto;height:auto;background:none;color:var(--blue-bg);font-size:15px;font-weight:700;line-height:1.55}
-/* what you won't get: dashed, muted, crosses */
-.cols .col:last-child{background:transparent;border:1px dashed #b9b19f;border-top:1px dashed #b9b19f;box-shadow:none}
-.cols .col:last-child h3{color:var(--ink-light)}
-.cols .col:last-child li{color:var(--muted)}
-.cols .col:last-child li::before{content:"×";top:-1px;width:auto;height:auto;background:none;color:var(--ink-light);font-size:17px;line-height:1.5}
-
-/* floor by floor */
-.arc{padding:72px 0 80px}
-.arc h2{font-size:40px;margin:0 0 14px}
-.arc .sub{color:var(--ink-mid);font-size:18px;max-width:40em;margin:0 0 44px;line-height:1.6}
-.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
-.steps::before{content:"";position:absolute;left:23px;right:calc((100% - 112px) / 5 - 23px);top:21px;height:3px;background:linear-gradient(90deg,var(--blue-line),var(--blue-bg))}
-.step{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-decoration:none;color:inherit;padding:10px;margin:-10px;border-radius:6px;transition:background .2s}
-.step:hover{background:rgba(255,255,255,.6)}
-.step:hover h3{text-decoration:underline}
-/* stages as a dial: the arc, beads, numbered nodes and base bar follow the brass dial motif */
-.dial-wrap{margin:0 0 8px;padding:0}
+/* the learning path dial */
+.dial-hint{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--blue-bg)}
+.dial-hint::before{content:"";width:32px;height:2px;background:var(--blue-bg);flex:none}
+.dial-wrap{margin:0;padding:0}
 .dial{display:block;width:100%;height:auto;max-width:960px;margin:0 auto;overflow:visible}
 .dial .band{fill:var(--blue-bg)}
 .dial .bead{fill:none;stroke:var(--blue-line);stroke-width:2;stroke-dasharray:1 9;stroke-linecap:round}
 .dial .base{fill:var(--blue-bg)}
-.dial .bracket{fill:none;stroke:var(--ink-mid);stroke-width:2}
-.dial .bl{fill:var(--ink-mid);font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.14em}
-.dial .brass{fill:url(#brass);stroke:#4a3414;stroke-width:1}
-.dial .hole{fill:#1c2740}
 .dial .hub{fill:url(#brass);stroke:#4a3414;stroke-width:2}
-.dial .hub-core{fill:#1c2740;stroke:#b08a3e;stroke-width:2}
-.dial .fl{fill:var(--ink-light);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em}
+.dial .hub-core{fill:var(--blue-bg);stroke:#b08a3e;stroke-width:2}
 .dial .wk{fill:var(--blue-bg);font-family:var(--sans);font-size:14px;font-weight:600}
 .dial .nm{fill:var(--ink);font-family:var(--display);font-size:25px;font-weight:600;transition:fill .2s}
+.dial .brass{fill:url(#brass);stroke:#4a3414;stroke-width:1}
+.dial .hole{fill:var(--blue-bg)}
 .dial .dot{fill:url(#brass);stroke:#4a3414;stroke-width:1.5;cursor:pointer;transition:stroke-width .2s}
 .dial .dot:hover{stroke-width:3}
 .dial .dot.on{stroke:var(--ink);stroke-width:3}
@@ -101,228 +73,178 @@ h1 em{font-style:italic;color:var(--blue-bg)}
 .dial a{cursor:pointer}
 .dial a:hover .nm,.dial a:focus-visible .nm{fill:var(--blue-bg);text-decoration:underline}
 .dial a:focus-visible{outline:none}
-.dial-hint{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--blue-bg);margin:0 0 18px}
-.dial-hint::before{content:"";width:32px;height:2px;background:var(--blue-bg);flex:none}
-.dial-cta{display:flex;justify-content:center;margin:26px 0 0}
-.cta-btn{display:inline-flex;align-items:center;gap:12px;background:var(--blue-bg);color:var(--off-white);text-decoration:none;border-radius:999px;padding:16px 30px;font-size:15px;font-weight:600;box-shadow:0 12px 24px -14px rgba(26,24,37,.6);transition:background .2s}
-.cta-btn:hover{background:var(--ink)}
-.cta-btn:focus-visible{outline:2px solid var(--blue-bg);outline-offset:4px}
 .dial .needle{transform-box:view-box;transform-origin:550px 500px;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
-@media (prefers-reduced-motion:reduce){.dial .needle,.dial .dot{transition:none}}
-@media (min-width:701px){.steps{display:none}}
-@media (max-width:700px){.dial-wrap{display:none}}
-.step .dot{width:46px;height:46px;border-radius:8px;background:linear-gradient(#fbfaf6,#ebe6da);border:1px solid #b9b19f;box-shadow:inset 0 -3px 0 rgba(26,24,37,.12),0 2px 4px rgba(26,24,37,.12);display:grid;place-items:center;font-family:var(--sans);font-size:16px;font-weight:600;color:var(--ink-mid);position:relative;z-index:1;margin-bottom:10px}
-.step .dot::before{content:"";position:absolute;inset:4px;border-radius:5px;border:1px solid rgba(26,24,37,.08)}
-.step:last-child .dot{background:linear-gradient(#2d3b5c,var(--blue-bg));border-color:var(--blue-bg);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 4px rgba(159,180,214,.35)}
-.step:last-child .dot::before{border-color:rgba(255,255,255,.18)}
-.step .fl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-light);font-weight:600}
-.step h3{font-size:22px;color:var(--ink);line-height:1.15}
-.step .wk{font-size:13px;color:var(--blue-bg);font-weight:600}
-.step p{margin:0;font-size:15px;color:var(--muted);line-height:1.55}
+.dial-cta{display:flex;justify-content:center;margin:36px 0 0}
 
 /* closing band */
-.close{background:var(--blue-bg);color:var(--blue-pale);padding:64px 0}
+.close{background:var(--blue-bg);color:var(--blue-pale)}
 .close .label{color:var(--blue-line)}
-.close h2{font-size:36px;margin:0 0 16px;color:var(--off-white);max-width:30em}
-.close p{margin:0;font-size:17px;color:var(--blue-pale);max-width:42em;line-height:1.6}
-.close .close-link{margin-top:24px}
-.close .close-link a{color:var(--off-white);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.close h2{color:var(--off-white)}
+.close-link{margin-top:24px}
+.close-link a{color:var(--off-white);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
-/* where the material comes from */
-.source{padding:56px 0 0}
-.source-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue-bg);padding:28px 32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:52em}
-.source-card p{margin:0;font-size:16px;color:var(--ink-mid);line-height:1.6}
-.source-card .label{margin:0}
-.sub-link{display:inline-flex;align-items:center;gap:10px;margin-top:6px;border:1px solid var(--blue-bg);color:var(--blue-bg);text-decoration:none;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
-.sub-link:hover{background:var(--blue-bg);color:var(--off-white)}
-
-footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:24px 0;text-align:center}
-
-@media (max-width:960px){
-  h1{font-size:46px}
-  .hero .grid{grid-template-columns:1fr;gap:32px}
+@media (max-width:820px){
+  .split,.two{grid-template-columns:1fr;gap:28px}
   .cols{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr;gap:28px 24px}
-  .steps::before{display:none}
+  .cols>div{padding:0}
+  .cols>div+div{border-left:0;border-top:1px solid var(--line);padding-top:32px;margin-top:32px}
+  h1{font-size:46px !important}
 }
-@media (max-width:560px){
-  .wrap{padding:0 18px}
-  h1{font-size:38px}
-  .arc h2{font-size:32px}
-  .close h2{font-size:28px}
-  .steps{grid-template-columns:1fr}
-}
-  </style>
- </head>
- <body>
-  <nav class="site-nav" aria-label="Pages">
-    <div class="wrap nav-inner">
-      <a class="logo" href="index.html">The Strategic Linguist's <span>Headquarters</span></a>
-      <div class="nav-links">
-        <a href="index.html">Welcome</a>
-        <a href="the-building.html">The Building</a>
+@media (prefers-reduced-motion:reduce){.dial .needle,.dial .dot{transition:none !important}}
+</style>
+</head>
+<body>
+
+  <nav style="background:var(--off-white);border-bottom:1px solid var(--line)" aria-label="Pages">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap">
+      <a href="index.html" style="font-family:var(--display);font-size:19px;color:var(--ink);text-decoration:none">The Strategic Linguist's <em style="color:var(--blue-bg)">Headquarters</em></a>
+      <div style="display:flex;gap:28px;font-size:14px;font-weight:500">
+        <a href="the-building.html" style="color:var(--ink-mid);text-decoration:none">The Building</a>
+        <a href="charter.html" style="color:var(--blue-bg);text-decoration:none;font-weight:600" aria-current="page">Course charter</a>
       </div>
     </div>
   </nav>
-  <header class="hero">
-   <div class="wrap grid">
-    <div>
-     <p class="eyebrow">Course charter</p>
-     <h1>Welcome to The Strategic Linguist's <em>Headquarters</em></h1>
+
+  <header style="background:var(--off-white);padding:88px 0 80px">
+    <div class="wrap split">
+      <div>
+        <p class="label">Course charter</p>
+        <h1 style="font-size:68px;line-height:1.02;text-wrap:balance">Welcome to The Strategic Linguist's <em style="color:var(--blue-bg)">Headquarters</em></h1>
+      </div>
+      <div style="font-size:18px;color:var(--ink-mid)">
+        <p style="margin:0 0 18px">Every day, language decides a lot about you. It shapes who gets heard in a meeting, whose idea gets credited, and whose feedback sounds like a fact instead of an opinion. Most of the time you notice the result without seeing the cause.</p>
+        <p style="margin:0 0 30px">This course is a way for you to see the cause. You'll learn how language works, how it carries power and authority, and how those patterns show up in the conversations you're already having.</p>
+        <a class="btn" href="the-building.html">Explore the building <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <div class="intro">
-     <p>Every day, language decides a lot about you. It shapes who gets heard in a meeting, whose idea gets credited, and whose feedback sounds like a fact instead of an opinion. Most of the time you notice the result without seeing the cause.</p>
-     <p>This course is a way for you to see the cause. You'll learn how language works, how it carries power and authority, and how those patterns show up in the conversations you're already having.</p>
-    </div>
-   </div>
   </header>
 
-  <div class="wrap who">
-   <p class="label">Who it's for</p>
-   <p>People who use language at work every day and want to understand what it's doing. You don't need a linguistics background.</p>
-  </div>
-
-  <section class="source">
-   <div class="wrap">
-    <div class="source-card">
-     <p class="label">Where the material comes from</p>
-     <p>Everything in TSL HQ comes from my Substack, both free and paid. Browsing the building is free. Some links lead to paid posts, marked with a lock, which need a paid subscription to read.</p>
-     <a class="sub-link" href="https://thestrategiclinguist.substack.com/">Subscribe on Substack <span aria-hidden="true">→</span></a>
+  <section style="padding:72px 0;border-top:1px solid var(--line)">
+    <div class="wrap two">
+      <div><p class="label" style="margin:0">Who it's for</p></div>
+      <p style="margin:0;font-size:20px;line-height:1.55;color:var(--ink-mid)">People who use language at work every day and want to understand what it's doing. You don't need a linguistics background.</p>
     </div>
-   </div>
   </section>
 
-  <section class="scope">
-   <div class="wrap">
-    <div class="cols">
-     <article class="col">
-      <h3>What you'll get</h3>
-      <ul>
-       <li>A clear explanation of each mechanism, with the reasoning behind it, not a phrase to memorise.</li>
-       <li>Examples from work, meetings, feedback and everyday conversation.</li>
-       <li>Floors that build on each other, so each week rests on the one before.</li>
-      </ul>
-     </article>
-     <article class="col">
-      <h3>What you won't get</h3>
-      <ul>
-       <li>A script. You won't be told what to say. You'll be given a way to notice what's happening, so you can decide for yourself how to respond.</li>
-       <li>A verdict on how anyone should talk. Every way of speaking carries information, and this course treats it that way.</li>
-      </ul>
-     </article>
+  <section style="padding:0 0 72px">
+    <div class="wrap two">
+      <div><p class="label" style="margin:0">Where the material comes from</p></div>
+      <div>
+        <p style="margin:0 0 18px;color:var(--ink-mid)">Everything in TSL HQ comes from my Substack, both free and paid. Browsing the building is free. Some links lead to paid posts, marked with a lock, which need a paid subscription to read.</p>
+        <a class="text-link" href="https://thestrategiclinguist.substack.com/">Subscribe on Substack <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-   </div>
   </section>
 
-  <section class="arc">
-   <div class="wrap">
-    <p class="eyebrow">How the course works</p>
-    <h2>Your learning path</h2>
-    <p class="sub">Every floor of the building carries a learning path, climbing from the basics to the rooftop, where you can learn how to observe language on your own with my guides.</p>
-    <p class="dial-hint">Explore the building, click on a name to open</p>
-    <figure class="dial-wrap">
-     <svg class="dial" viewBox="0 0 1100 570" role="img" aria-labelledby="dialTitle">
-      <title id="dialTitle">The five stages of the course. Click a gold marker to point the needle at a floor.</title>
-      <path class="band" d="M170 500 A380 380 0 0 1 930 500 L870 500 A320 320 0 0 0 230 500 Z"/>
-      <path class="bead" d="M250 500 A300 300 0 0 1 850 500"/>
-      <rect class="base" x="170" y="500" width="760" height="16"/>
-
-      <defs>
-       <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ecd594"/>
-        <stop offset=".5" stop-color="#b08a3e"/>
-        <stop offset="1" stop-color="#6e5121"/>
-       </linearGradient>
-      </defs>
-
-      <text class="wk" x="270" y="492" text-anchor="middle">Week 1</text>
-      <text class="wk" x="359" y="314" text-anchor="middle">Weeks 2–4</text>
-      <text class="wk" x="550" y="236" text-anchor="middle">Weeks 5–8</text>
-      <text class="wk" x="741" y="314" text-anchor="middle">Weeks 9–10</text>
-      <text class="wk" x="820" y="492" text-anchor="middle">Weeks 11–12</text>
-
-      <g class="needle" id="needle" style="transform:rotate(-90deg)">
-       <path class="brass" d="M550 526 L556 510 L550 500 L544 510 Z"/>
-       <path class="brass" d="M546.5 500 L549 330 L551 330 L553.5 500 Z"/>
-       <path class="brass" d="M550 418 L559 440 L550 462 L541 440 Z"/>
-       <circle class="hole" cx="550" cy="440" r="2.4"/>
-       <circle class="brass" cx="550" cy="484" r="5"/>
-       <circle class="brass" cx="550" cy="330" r="5"/>
-       <path class="brass" d="M550 286 C556 300 557 316 550 326 C543 316 544 300 550 286 Z"/>
-      </g>
-      <circle class="hub" cx="550" cy="500" r="40"/>
-      <circle class="hub-core" cx="550" cy="500" r="13"/>
-
-      <g class="stage">
-       <a href="the-building.html#basics"><text class="nm" x="200" y="552" text-anchor="middle">The Basics</text></a>
-       <circle class="dot" data-key="basics" cx="200" cy="500" r="13" tabindex="0" role="button" aria-label="Point the needle at The Basics"/>
-      </g>
-      <g class="stage">
-       <a href="the-building.html#lenses"><text class="nm" x="249" y="207" text-anchor="end">The Lenses</text></a>
-       <circle class="dot" data-key="lenses" cx="303" cy="253" r="13" tabindex="0" role="button" aria-label="Point the needle at The Lenses"/>
-      </g>
-      <g class="stage">
-       <a href="the-building.html#mechanisms"><text class="nm" x="550" y="75" text-anchor="middle">Mechanisms</text></a>
-       <circle class="dot" data-key="mechanisms" cx="550" cy="150" r="13" tabindex="0" role="button" aria-label="Point the needle at Mechanisms"/>
-      </g>
-      <g class="stage">
-       <a href="the-building.html#beyond"><text class="nm" x="851" y="207" text-anchor="start">Beyond the Office</text></a>
-       <circle class="dot" data-key="beyond" cx="797" cy="253" r="13" tabindex="0" role="button" aria-label="Point the needle at Beyond the Office"/>
-      </g>
-      <g class="stage">
-       <a href="the-building.html#lab"><text class="nm" x="900" y="552" text-anchor="middle">The Lab</text></a>
-       <circle class="dot" data-key="lab" cx="900" cy="500" r="13" tabindex="0" role="button" aria-label="Point the needle at The Lab"/>
-      </g>
-     </svg>
-    </figure>
-    <div class="dial-cta">
-     <a class="cta-btn" id="cta" href="the-building.html#basics"><span class="cta-label">Go to The Basics</span> <span aria-hidden="true">→</span></a>
+  <section style="padding:72px 0;border-top:1px solid var(--line)">
+    <div class="wrap cols">
+      <div>
+        <p class="label">What you'll get</p>
+        <ul class="rule">
+          <li>A clear explanation of each mechanism, with the reasoning behind it, not a phrase to memorise.</li>
+          <li>Examples from work, meetings, feedback and everyday conversation.</li>
+          <li>Floors that build on each other, so each week rests on the one before.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">What you won't get</p>
+        <ul class="rule">
+          <li class="no">A script. You won't be told what to say. You'll be given a way to notice what's happening, so you can decide for yourself how to respond.</li>
+          <li class="no">A verdict on how anyone should talk. Every way of speaking carries information, and this course treats it that way.</li>
+        </ul>
+      </div>
     </div>
-    <div class="steps">
-     <a class="step" href="the-building.html#basics">
-      <span class="dot">G</span><span class="fl">Ground</span>
-      <h3>The Basics</h3>
-      <span class="wk">Week 1</span>
-      <p>Learn the basics about language that goes beyond grammar.</p>
-     </a>
-     <a class="step" href="the-building.html#lenses">
-      <span class="dot">1</span><span class="fl">Floor 1</span>
-      <h3>The Lenses</h3>
-      <span class="wk">Weeks 2–4</span>
-      <p>Learn the foundations of sociolinguistic and pragmatic theories.</p>
-     </a>
-     <a class="step" href="the-building.html#mechanisms">
-      <span class="dot">1</span><span class="fl">Floor 1</span>
-      <h3>Mechanisms</h3>
-      <span class="wk">Weeks 5–8</span>
-      <p>See how these mechanisms work in real workplace situations.</p>
-     </a>
-     <a class="step" href="the-building.html#beyond">
-      <span class="dot">2</span><span class="fl">Floor 2</span>
-      <h3>Beyond the Office</h3>
-      <span class="wk">Weeks 9–10</span>
-      <p>See how these building blocks compound to the bigger picture of how language influences the workplace.</p>
-     </a>
-     <a class="step" href="the-building.html#lab">
-      <span class="dot">3</span><span class="fl">Floor 3</span>
-      <h3>The Lab</h3>
-      <span class="wk">Weeks 11–12</span>
-      <p>Use my guides and mental models to observe this language for yourself and reflect on what you're reading in the moment.</p>
-     </a>
-    </div>
-   </div>
   </section>
 
-  <section class="close">
-   <div class="wrap">
-    <p class="label">By the end</p>
-    <h2>Name the mechanisms at work, and choose your response</h2>
-    <p>You'll be able to name the mechanisms at play in a conversation you're in, explain why it's unfolding the way it is, and choose your next move with that understanding in view.</p>   </div>
+  <section style="padding:88px 0 96px;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <p class="label">How the course works</p>
+      <h2 style="font-size:46px;margin:0 0 18px">Your learning path</h2>
+      <p style="margin:0 0 40px;max-width:40em;font-size:18px;color:var(--ink-mid)">Every floor of the building carries a learning path, climbing from the basics to the rooftop, where you can learn how to observe language on your own with my guides.</p>
+      <p class="dial-hint">Explore the building, click on a name to open</p>
+
+      <figure class="dial-wrap">
+        <svg class="dial" viewBox="0 0 1100 570" role="img" aria-labelledby="dialTitle">
+          <title id="dialTitle">The five stages of the course. Click a gold marker to point the needle at a floor.</title>
+          <defs>
+            <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd594"/>
+              <stop offset=".5" stop-color="#b08a3e"/>
+              <stop offset="1" stop-color="#6e5121"/>
+            </linearGradient>
+          </defs>
+          <path class="band" d="M170 500 A380 380 0 0 1 930 500 L870 500 A320 320 0 0 0 230 500 Z"/>
+          <path class="bead" d="M250 500 A300 300 0 0 1 850 500"/>
+          <rect class="base" x="170" y="500" width="760" height="16"/>
+
+          <text class="wk" x="270" y="492" text-anchor="middle">Week 1</text>
+          <text class="wk" x="359" y="314" text-anchor="middle">Weeks 2–4</text>
+          <text class="wk" x="550" y="236" text-anchor="middle">Weeks 5–8</text>
+          <text class="wk" x="741" y="314" text-anchor="middle">Weeks 9–10</text>
+          <text class="wk" x="820" y="492" text-anchor="middle">Weeks 11–12</text>
+
+          <g class="stage">
+            <a href="the-building.html#basics"><text class="nm" x="200" y="552" text-anchor="middle">The Basics</text></a>
+            <circle class="dot" data-key="basics" cx="200" cy="500" r="13" tabindex="0" role="button" aria-label="Point the needle at The Basics"/>
+          </g>
+          <g class="stage">
+            <a href="the-building.html#lenses"><text class="nm" x="249" y="207" text-anchor="end">The Lenses</text></a>
+            <circle class="dot" data-key="lenses" cx="303" cy="253" r="13" tabindex="0" role="button" aria-label="Point the needle at The Lenses"/>
+          </g>
+          <g class="stage">
+            <a href="the-building.html#mechanisms"><text class="nm" x="550" y="75" text-anchor="middle">Mechanisms</text></a>
+            <circle class="dot" data-key="mechanisms" cx="550" cy="150" r="13" tabindex="0" role="button" aria-label="Point the needle at Mechanisms"/>
+          </g>
+          <g class="stage">
+            <a href="the-building.html#beyond"><text class="nm" x="851" y="207" text-anchor="start">Beyond the Office</text></a>
+            <circle class="dot" data-key="beyond" cx="797" cy="253" r="13" tabindex="0" role="button" aria-label="Point the needle at Beyond the Office"/>
+          </g>
+          <g class="stage">
+            <a href="the-building.html#lab"><text class="nm" x="900" y="552" text-anchor="middle">The Lab</text></a>
+            <circle class="dot" data-key="lab" cx="900" cy="500" r="13" tabindex="0" role="button" aria-label="Point the needle at The Lab"/>
+          </g>
+
+          <g class="needle" id="needle" style="transform:rotate(-90deg)">
+            <path d="M550 526 L556 510 L550 500 L544 510 Z" class="brass"/>
+            <path d="M546.5 500 L549 330 L551 330 L553.5 500 Z" class="brass"/>
+            <path d="M550 418 L559 440 L550 462 L541 440 Z" class="brass"/>
+            <circle class="hole" cx="550" cy="440" r="2.4"/>
+            <circle class="brass" cx="550" cy="484" r="5"/>
+            <circle class="brass" cx="550" cy="330" r="5"/>
+            <path class="brass" d="M550 286 C556 300 557 316 550 326 C543 316 544 300 550 286 Z"/>
+          </g>
+          <circle class="hub" cx="550" cy="500" r="40"/>
+          <circle class="hub-core" cx="550" cy="500" r="13"/>
+        </svg>
+      </figure>
+
+      <div class="dial-cta">
+        <a class="btn" id="cta" href="the-building.html#basics"><span class="cta-label">Go to The Basics</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
 
-  <footer>The Strategic Linguist's Headquarters · Course charter</footer>
+  <section class="close" style="padding:96px 0">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <p class="label">By the end</p>
+        <h2 style="font-size:44px;margin:0 0 20px">Name the mechanisms at work, and choose your response</h2>
+        <p style="margin:0;font-size:18px;color:var(--blue-pale)">You'll be able to name the mechanisms at play in a conversation you're in, explain why it's unfolding the way it is, and choose your next move with that understanding in view.</p>
+      </div>
+      <div style="border-top:1px solid #3a4a6b;padding-top:28px">
+        <p class="label">Exclusive offer</p>
+        <p style="margin:0 0 26px;font-size:20px;color:var(--off-white)">The first 20 people to sign up get my paid subscription free.</p>
+        <a class="offer-btn" href="https://thestrategiclinguist.substack.com/77d68bb7">Claim your free paid subscription <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:var(--blue-deep);color:var(--blue-line);font-size:13px;padding:28px 0;text-align:center">
+    The Strategic Linguist's Headquarters · Course charter
+  </footer>
+
 <script>
-// The needle points at the stage you choose, then the floor opens in the building
+// The needle swings to the stage you click, and the call to action follows it.
 (function () {
   const needle = document.getElementById('needle');
   const cta = document.getElementById('cta');
@@ -330,7 +252,6 @@ footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:
   const names = { basics: 'The Basics', lenses: 'The Lenses', mechanisms: 'Mechanisms', beyond: 'Beyond the Office', lab: 'The Lab' };
   const dots = [...document.querySelectorAll('.dot')];
 
-  // Clicking a gold marker swings the needle and points the call to action at that floor.
   function point(key) {
     needle.style.transform = 'rotate(' + (90 - angles[key]) + 'deg)';
     dots.forEach(d => d.classList.toggle('on', d.dataset.key === key));
@@ -348,5 +269,5 @@ footer{background:var(--beige-dark);color:var(--ink-mid);font-size:13px;padding:
   point('basics');
 })();
 </script>
- </body>
+</body>
 </html>
